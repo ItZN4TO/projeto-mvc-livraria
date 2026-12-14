@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registro não encontrado')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container text-center py-5">
+    <h1 class="display-5 text-danger">404</h1>
+    <p class="lead" th:text="${mensagem}">Registro não encontrado.</p>
+    <a th:href="@{/livros}" class="btn btn-primary">Voltar para a lista</a>
+</main>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

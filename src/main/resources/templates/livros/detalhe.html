@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${livro.titulo})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 720px;">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h1 class="h4 mb-0" th:text="${livro.titulo}"></h1>
+            <span th:if="${livro.disponivel}" class="badge bg-success">Disponível</span>
+            <span th:unless="${livro.disponivel}" class="badge bg-secondary">Indisponível</span>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">ID</dt>
+                <dd class="col-sm-8" th:text="${livro.id}"></dd>
+
+                <dt class="col-sm-4">Autor</dt>
+                <dd class="col-sm-8" th:text="${livro.autor}"></dd>
+
+                <dt class="col-sm-4">ISBN</dt>
+                <dd class="col-sm-8" th:text="${livro.isbn}"></dd>
+
+                <dt class="col-sm-4">Data de Publicação</dt>
+                <dd class="col-sm-8" th:text="${livro.dataPublicacao != null ? #temporals.format(livro.dataPublicacao, 'dd/MM/yyyy') : 'Não informada'}"></dd>
+
+                <dt class="col-sm-4">Preço</dt>
+                <dd class="col-sm-8" th:text="${#numbers.formatCurrency(livro.preco)}"></dd>
+            </dl>
+        </div>
+        <div class="card-footer d-flex gap-2">
+            <a th:href="@{/livros/{id}/editar(id=${livro.id})}" class="btn btn-warning">Editar</a>
+            <form th:action="@{/livros/{id}/excluir(id=${livro.id})}" method="post" class="d-inline"
+                  onsubmit="return confirm('Deseja realmente excluir este livro?');">
+                <button type="submit" class="btn btn-danger">Excluir</button>
+            </form>
+            <a th:href="@{/livros}" class="btn btn-secondary ms-auto">Voltar</a>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

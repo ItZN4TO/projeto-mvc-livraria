@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Lista de Livros')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alerta}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Acervo de Livros</h1>
+        <a th:href="@{/livros/novo}" class="btn btn-primary">+ Novo Livro</a>
+    </div>
+
+    <form th:action="@{/livros}" method="get" class="row g-2 mb-4">
+        <div class="col-md-8">
+            <input type="text" name="q" th:value="${q}" class="form-control"
+                   placeholder="Buscar por título ou autor...">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+            <a th:if="${q != null and !q.isBlank()}" th:href="@{/livros}" class="btn btn-link">Limpar</a>
+        </div>
+    </form>
+
+    <div th:if="${#lists.isEmpty(livros)}" class="alert alert-info">
+        Nenhum livro encontrado.
+    </div>
+
+    <div th:if="${!#lists.isEmpty(livros)}" class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>ISBN</th>
+                <th>Publicação</th>
+                <th class="text-end">Preço</th>
+                <th class="text-center">Disponível</th>
+                <th class="text-end">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="livro : ${livros}">
+                <td th:text="${livro.titulo}"></td>
+                <td th:text="${livro.autor}"></td>
+                <td th:text="${livro.isbn}"></td>
+                <td th:text="${livro.dataPublicacao != null ? #temporals.format(livro.dataPublicacao, 'dd/MM/yyyy') : '-'}"></td>
+                <td class="text-end" th:text="${#numbers.formatCurrency(livro.preco)}"></td>
+                <td class="text-center">
+                    <span th:if="${livro.disponivel}" class="badge bg-success">Sim</span>
+                    <span th:unless="${livro.disponivel}" class="badge bg-secondary">Não</span>
+                </td>
+                <td class="text-end">
+                    <a th:href="@{/livros/{id}(id=${livro.id})}" class="btn btn-sm btn-outline-info">Detalhes</a>
+                    <a th:href="@{/livros/{id}/editar(id=${livro.id})}" class="btn btn-sm btn-outline-warning">Editar</a>
+                    <form th:action="@{/livros/{id}/excluir(id=${livro.id})}" method="post" class="d-inline"
+                          onsubmit="return confirm('Deseja realmente excluir este livro?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
